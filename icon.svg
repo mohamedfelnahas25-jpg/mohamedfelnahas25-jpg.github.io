@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Witr app icon">
+  <rect width="512" height="512" fill="#e7dcc0"/>
+  <path d="M140 432 V256 a116 116 0 0 1 232 0 V432 Z" fill="none" stroke="#0d4a3a" stroke-width="34"/>
+  <path d="M292 196 a78 78 0 1 0 44 118 a62 62 0 1 1 -44 -118 Z" fill="#0d4a3a"/>
+  <path d="M288 158 l7 18 18 -7 -11 16 17 9 -19 3 5 19 -14 -13 -10 16 -2 -19 -19 4 12 -15 -16 -10 19 -2 -4 -19 13 14 Z" fill="#0d4a3a"/>
+</svg>
