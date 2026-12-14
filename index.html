@@ -1,1 +1,425 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>وِتْر | مَوَاقِيت وَأَذْكَار</title><meta name="description" content="Witr | Prayer Times & Adhkar — وِتْر | مَوَاقِيت وَأَذْكَار"><style>body{font-family:system-ui,sans-serif;background:#fcf5ed;color:#3a2a1a;max-width:760px;margin:auto;padding:28px 22px;line-height:1.9}h1,h2{color:#8e5a0e}a{color:#8e5a0e}nav a{margin-inline-end:18px;font-weight:700}.card{background:#ffffffb8;border:1px solid #e8d5bd;border-radius:20px;padding:22px}img{width:112px;height:112px;border-radius:26px}</style></head><body><nav><a href="index.html">الرئيسية</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav><div class="card"><img src="icon.svg" alt="أيقونة تطبيق وتر"><h1>وِتْر | مَوَاقِيت وَأَذْكَار</h1><p><b>Witr | Prayer Times &amp; Adhkar</b></p><p>تطبيق مجاني لمواقيت الصلاة والأذان، والمصحف والتلاوات، والأذكار والأدعية، والقبلة والمسبحة وأدوات رمضان.</p><p>A free app for prayer times and adhan, the mushaf and recitations, adhkar and duas, qibla, tasbih, and Ramadan tools.</p></div><hr><p>وِتْر | مَوَاقِيت وَأَذْكَار — Witr | Prayer Times &amp; Adhkar<br>للتواصل والدعم: <a href="mailto:mohamed.f.elnahas25@gmail.com">mohamed.f.elnahas25@gmail.com</a></p></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="وِتْر — تطبيق مجاني لمواقيت الصلاة والأذان، والمصحف والتلاوات، والأذكار والأدعية وحصن المسلم، والمكتبة الإسلامية والقبلة وإذاعة القرآن الكريم." />
+<link rel="icon" href="assets/icon.png" />
+<title>وِتْر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fcf5ed;
+    --bg-soft:#f7ecdc;
+    --card:#fffdf8;
+    --ink:#3a2a1a;
+    --ink-soft:#6d5844;
+    --gold:#8e5a0e;
+    --gold-deep:#8b580b;
+    --gold-line:#e3cda6;
+    --gold-faint:rgba(142,90,14,.10);
+    --border:#ecd9bc;
+    --badge:#17130e;
+    --shadow:0 18px 44px rgba(120,78,20,.14);
+    --header-bg:rgba(252,245,237,.88);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#211710;
+      --bg-soft:#2a1d12;
+      --card:#2e2013;
+      --ink:#f5e9d7;
+      --ink-soft:#cbb694;
+      --gold:#d9a44e;
+      --gold-deep:#d9a44e;
+      --gold-line:#5a4020;
+      --gold-faint:rgba(217,164,78,.12);
+      --border:#4a351d;
+      --badge:#0d0a07;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+      --header-bg:rgba(33,23,16,.88);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  a{color:var(--gold)}
+  img{display:block;max-width:100%}
+
+  /* ---------- decorative arcs & dots ---------- */
+  .deco{position:absolute;pointer-events:none;z-index:0}
+  .arc{border:1.5px solid var(--gold-line);border-radius:50%;opacity:.55}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.35}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--header-bg);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-in{
+    max-width:1120px;margin:0 auto;padding:10px 18px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+  .brand img.icon{width:42px;height:42px;border-radius:11px;box-shadow:0 4px 12px rgba(120,78,20,.22)}
+  nav.main{margin-inline-start:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  nav.main a{
+    color:var(--ink);text-decoration:none;font-weight:700;font-size:.98rem;
+    padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.main a:hover{background:var(--gold-faint);color:var(--gold)}
+  nav.main a.cta{background:var(--gold);color:#fff}
+  nav.main a.cta:hover{background:var(--gold-deep);color:#fff}
+  @media (max-width:560px){
+    .header-in{flex-wrap:wrap;row-gap:2px}
+    nav.main{width:100%;justify-content:center;margin-inline-start:0}
+    nav.main a{padding:8px 10px;font-size:.92rem}
+    nav.main a.opt{display:none}
+  }
+
+  main{position:relative;z-index:1}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;text-align:center;padding:52px 18px 30px;overflow:hidden}
+  .hero .icon-big{
+    width:104px;height:104px;border-radius:26px;margin:0;
+    box-shadow:0 14px 34px rgba(120,78,20,.28);
+  }
+  /* Base name typeset in Reem Kufi, frozen ink #8B580B (var --gold-deep), flat */
+  .hero .name-type{
+    font-family:"Reem Kufi","Noto Kufi Arabic",sans-serif;
+    font-weight:700;
+    font-size:clamp(4.2rem,16vw,7.2rem);
+    line-height:1.4;
+    color:var(--gold-deep);
+    margin:0;
+    text-align:center;
+  }
+  /* Name core is centered ALONE on the hero axis: the ✨ stays inline (so its
+     baseline alignment with the name is untouched) but a negative end margin
+     cancels its whole line-width contribution (advance 1.247em + start gap
+     .14em, in the spark's own ems), so it can never pull the name off-axis.
+     translateX(.056em) compensates Reem Kufi's ink-vs-advance asymmetry for
+     «وِتْر» (measured: ink center sits .056em left of the advance-box center
+     at both hero sizes). */
+  .hero .name-core{position:relative;display:inline-block;transform:translateX(.056em)}
+  .hero .name-type .name-spark{font-size:.45em;margin-inline-start:.14em;margin-inline-end:-1.387em;line-height:1}
+  .slogan{
+    margin:16px 0 4px;font-size:clamp(1.35rem,4.6vw,1.8rem);font-weight:800;color:var(--gold);
+    text-align:center;
+  }
+  /* Slogan text centered on the same hero axis (the trailing ✨ is an
+     ornament, like the name's spark): measured text-ink sat right of the
+     icon axis; compensated by -.19em — final residual +.25px mobile /
+     +.50px desktop (the dsf-2 ink measurement's own granularity). */
+  .slogan .slog-core{display:inline-block;transform:translateX(-.19em)}
+  .hero .intro{
+    max-width:620px;margin:14px auto 0;font-size:clamp(1.02rem,3.4vw,1.18rem);color:var(--ink);
+    text-align:center;
+  }
+
+
+  /* splash echo: SQUIRCLE halo around the app icon — mirrors the app splash
+     (#splash .sic/.sr): rounded-square rings tracing the icon's own shape
+     (icon radius 26px on 104px ≈ splash's 28px on 112px), gold pulse rings
+     expanding scale .95 -> 1.6, icon glow breathing like splash's sgl. */
+  .icon-wrap{position:relative;width:104px;height:104px;margin:0 auto 20px}
+  .icon-wrap::before{
+    content:"";position:absolute;inset:-22px;border-radius:44px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(230,192,104,.42) 0%,rgba(230,192,104,.14) 55%,transparent 78%);
+    filter:blur(6px);
+    animation:haloBreath 5.2s ease-in-out infinite;
+  }
+  .icon-wrap::after{
+    content:"";position:absolute;inset:-14px;border-radius:40px;pointer-events:none;
+    border:1.5px solid var(--gold-line);
+    box-shadow:0 0 26px rgba(217,164,78,.35),inset 0 0 18px rgba(217,164,78,.16);
+  }
+  .icon-wrap .sr{
+    position:absolute;inset:0;border-radius:28px;pointer-events:none;
+    border:1.5px solid rgba(201,149,74,.55);opacity:0;
+    animation:heroSrp 3.6s ease-out infinite;
+  }
+  .icon-wrap .sr.r2{animation-delay:1.2s}
+  .icon-wrap .sr.r3{animation-delay:2.4s}
+  @keyframes heroSrp{0%{transform:scale(.95);opacity:.75}100%{transform:scale(1.6);opacity:0}}
+  .hero .icon-wrap .icon-big{margin:0;position:relative;z-index:1;animation:heroSgl 3.4s ease-in-out infinite}
+  @keyframes heroSgl{0%,100%{box-shadow:0 14px 34px rgba(120,78,20,.28)}50%{box-shadow:0 16px 44px rgba(230,192,104,.55)}}
+  @keyframes haloBreath{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.055)}}
+
+  /* splash echo: semi-circular corner arcs, slow opposite rotation */
+  .arc.spin{
+    border-color:transparent;
+    border-top-color:var(--gold-line);border-inline-end-color:var(--gold-line);
+    animation:arcSpin 48s linear infinite;
+  }
+  .arc.spin.rev{animation-direction:reverse}
+  @keyframes arcSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .arc.spin{animation:none}
+    .icon-wrap::before{animation:none}
+    .icon-wrap .sr{animation:none}
+    .hero .icon-wrap .icon-big{animation:none}
+  }
+
+  /* Google Play badge */
+  .play-badge{
+    display:inline-flex;align-items:center;gap:13px;
+    background:var(--badge);color:#fff;text-decoration:none;
+    border-radius:14px;padding:11px 22px 11px 20px;margin-top:26px;
+    min-height:56px;box-shadow:0 12px 28px rgba(30,18,4,.30);
+    transition:transform .15s ease;
+  }
+  .play-badge:hover{transform:translateY(-2px)}
+  .play-badge svg{flex:none}
+  .play-badge .bt{text-align:start;line-height:1.25}
+  .play-badge .bt small{display:block;font-size:.78rem;color:#d8cfc2;font-weight:500}
+  .play-badge .bt b{display:block;font-size:1.28rem;font-weight:700;letter-spacing:.2px}
+  .trust{
+    margin:16px 0 0;color:var(--ink-soft);font-weight:700;font-size:.98rem;text-align:center;
+  }
+  .trust span{margin:0 7px;color:var(--gold)}
+
+  .hero-shot{margin:40px auto 6px;max-width:330px;position:relative}
+  .hero-shot .frame{
+    border:2.5px solid var(--gold);border-radius:34px;padding:7px;background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .hero-shot img{border-radius:27px;width:100%;height:auto}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0 8px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 30px}
+  .sec-head h2{margin:0;font-size:clamp(1.5rem,5vw,2rem);font-weight:900;color:var(--ink);text-align:center}
+  .sec-head p{margin:8px 0 0;color:var(--ink-soft);text-align:center}
+  .sec-head .rule{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px}
+  .sec-head .rule i{display:block;width:52px;height:2px;background:var(--gold-line);border-radius:2px}
+  .sec-head .rule b{width:8px;height:8px;border-radius:50%;background:var(--gold);display:block}
+
+  /* features */
+  .features{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  }
+  .feat{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:24px 20px 20px;text-align:center;box-shadow:0 6px 18px rgba(120,78,20,.06);
+  }
+  .feat .ic{
+    width:58px;height:58px;margin:0 auto 13px;border-radius:50%;
+    background:var(--gold-faint);border:1.5px solid var(--gold-line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feat .ic svg{width:29px;height:29px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{margin:0 0 6px;font-size:1.13rem;font-weight:800;text-align:center}
+  .feat p{margin:0;color:var(--ink-soft);font-size:.97rem;text-align:center}
+
+  /* screenshots */
+  .shots{
+    display:grid;gap:20px 16px;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  }
+  @media (min-width:900px){.shots{grid-template-columns:repeat(4,1fr)}}
+  figure.shot{margin:0;text-align:center}
+  figure.shot .frame{
+    border:2px solid var(--gold);border-radius:24px;padding:5px;background:var(--card);
+    box-shadow:0 10px 24px rgba(120,78,20,.12);
+  }
+  figure.shot img{border-radius:19px;width:100%;height:auto}
+  figure.shot figcaption{margin-top:10px;font-weight:800;color:var(--ink);text-align:center}
+
+  /* CTA band */
+  .cta-band{
+    margin:56px auto 0;max-width:1120px;padding:0 18px;
+  }
+  .cta-in{
+    position:relative;overflow:hidden;text-align:center;
+    background:var(--bg-soft);border:1.5px solid var(--gold-line);border-radius:28px;
+    padding:44px 22px 40px;
+  }
+  .cta-in h2{margin:0;font-size:clamp(1.45rem,5vw,1.9rem);font-weight:900;text-align:center}
+  .cta-in p{margin:8px auto 0;max-width:520px;color:var(--ink-soft);text-align:center}
+  .cta-in .play-badge{margin-top:24px}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:60px;border-top:1px solid var(--border);background:var(--bg-soft);
+    padding:38px 18px 30px;text-align:center;position:relative;z-index:1;
+  }
+  footer .f-brand{display:flex;align-items:center;justify-content:center;gap:10px}
+  footer .f-brand img.icon{width:38px;height:38px;border-radius:10px}
+  footer nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:18px}
+  footer nav a{
+    color:var(--ink);text-decoration:none;font-weight:700;padding:9px 13px;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+  }
+  footer nav a:hover{background:var(--gold-faint);color:var(--gold)}
+  footer .mail{margin-top:10px;color:var(--ink-soft)}
+  footer .mail a{font-weight:700;text-decoration:none}
+  footer .signoff{margin-top:22px}
+  footer .signoff .hash{font-weight:900;color:var(--gold);font-size:1.08rem;text-align:center;margin:0}
+  footer .signoff .slog{font-weight:800;color:var(--ink);font-size:1.08rem;text-align:center;margin:2px 0 0}
+  footer .copy{margin-top:16px;color:var(--ink-soft);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="وِتْر — الصفحة الرئيسية">
+      <img class="icon" src="assets/icon.png" alt="أيقونة تطبيق وِتْر" width="42" height="42" />
+      </a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#features">المميزات</a>
+      <a href="#shots">لقطات الشاشة</a>
+      <a class="opt" href="privacy.html">الخصوصية</a>
+      <a class="opt" href="terms.html">الشروط</a>
+      <a class="cta" href="#download">تحميل</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="deco arc spin" style="width:340px;height:340px;top:-150px;inset-inline-start:-120px"></div>
+    <div class="deco arc" style="width:220px;height:220px;top:-80px;inset-inline-start:-60px"></div>
+    <div class="deco arc spin rev" style="width:300px;height:300px;bottom:-170px;inset-inline-end:-110px"></div>
+    <div class="deco dot" style="top:64px;inset-inline-start:12%"></div>
+    <div class="deco dot" style="top:150px;inset-inline-end:9%"></div>
+    <div class="deco dot" style="top:300px;inset-inline-start:6%"></div>
+
+    <div class="icon-wrap"><i class="sr r1"></i><i class="sr r2"></i><i class="sr r3"></i><img class="icon-big" src="assets/icon.png" alt="أيقونة تطبيق وِتْر" width="104" height="104" /></div>
+    <h1 class="name-type"><span class="name-core">وِتْر<span class="name-spark" aria-hidden="true">✨</span></span></h1>
+    <p class="slogan"><span class="slog-core">وِتْر… أثرٌ يمتد</span> ✨</p>
+    <p class="intro">مواقيت صلاة وأذان، مصحف وتلاوات، أذكار وأدعية وحصن المسلم — كل ما يحتاجه يومك في مكان واحد.</p>
+
+    <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.mohamedelnahas.witr" target="_blank" rel="noopener" aria-label="تحميل تطبيق وِتْر من Google Play">
+      <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path fill="#00d2ff" d="M3.6 1.8 16.9 17 3.6 32.2c-.37-.33-.6-.94-.6-1.86V3.66c0-.92.23-1.53.6-1.86Z"/><path fill="#ffe300" d="m21.9 11.9-5-5L4.3 1.3c-.24.08-.48.25-.7.5L16.9 17l5-5.1Z"/><path fill="#ff3a44" d="M21.9 22.1 16.9 17 3.6 32.2c.22.25.46.42.7.5l17.6-10.6Z"/><path fill="#00f076" d="M27.6 15.1c.9.52.9 1.37 0 1.89l-5.2 3.1-5.5-3.09 5.5-3.09 5.2 3.19Z" transform="translate(-.6 .8)"/></svg>
+      <span class="bt"><b>حمّله الآن</b></span>
+    </a>
+    <p class="trust">مجاني بالكامل <span>•</span> بدون إعلانات <span>•</span> بدون حساب</p>
+
+    <div class="hero-shot">
+      <div class="frame"><img src="assets/shot-1.webp" alt="الشاشة الرئيسية لتطبيق وِتْر: الصلاة القادمة ومواقيت اليوم وذكر اليوم" width="540" height="960" /></div>
+    </div>
+  </div>
+
+  <!-- ===== Features ===== -->
+  <section id="features" class="wrap">
+    <div class="sec-head">
+      <h2>مميزات التطبيق</h2>
+      <p>كل أدوات يومك المسلم مجمّعة في تطبيق واحد خفيف وسريع.</p>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <div class="features">
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>مواقيت الصلاة والأذان</h3>
+        <p>مواقيت دقيقة حسب موقعك، عدّاد للصلاة القادمة، وأذان بأصوات مختارة مع تنبيهات قبل الصلاة وبعدها.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-1.7-1.5-4-2-8-2v14c4 0 6.3.5 8 2 1.7-1.5 4-2 8-2V4c-4 0-6.3.5-8 2Z"/><path d="M12 6v14"/></svg></div>
+        <h3>المصحف والتلاوات</h3>
+        <p>مصحف المدينة المنورة بصفحاته الأصلية، مع التفسير والتلاوات ووضع صفحة المصحف للقراءة المتصلة.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM5 16l.6 1.7L7.3 18.3l-1.7.6L5 20.6l-.6-1.7L2.7 18.3l1.7-.6L5 16Z"/></svg></div>
+        <h3>الأذكار والأدعية وحصن المسلم</h3>
+        <p>أذكار الصباح والمساء والنوم بمصادرها، وأدعية مأثورة، وكتاب حصن المسلم كاملًا بنصه المعتمد.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4v16M4 4h5l-1.5 16H4M13 5l4.5-1.2L21 19l-4.5 1.2z"/></svg></div>
+        <h3>المكتبة الإسلامية</h3>
+        <p>كتب مختارة في الحديث والفقه والسيرة والأدب، تقرأها داخل التطبيق في أي وقت.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>
+        <h3>القبلة</h3>
+        <p>بوصلة دقيقة لاتجاه القبلة أينما كنت، تعمل مع مستشعر هاتفك مباشرة.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="8.5" cy="14" r="2"/><path d="M14 11.5h4M14 15h4M6 8l7-4.5"/></svg></div>
+        <h3>إذاعة القرآن الكريم</h3>
+        <p>بث مباشر لإذاعة القرآن الكريم، تستمع إليه في أي وقت ومن أي مكان.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="4.6" r="1.6"/><circle cx="18.4" cy="8.3" r="1.6"/><circle cx="18.4" cy="15.7" r="1.6"/><circle cx="12" cy="19.4" r="1.6"/><circle cx="5.6" cy="15.7" r="1.6"/><circle cx="5.6" cy="8.3" r="1.6"/></svg></div>
+        <h3>السبحة والختمة</h3>
+        <p>سبحة إلكترونية بعدّاد واضح، ومتابعة لختمتك من القرآن وعاداتك اليومية في القراءة.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></div>
+        <h3>رمضان والزكاة والحج</h3>
+        <p>أدوات رمضان من إمساكية وعدّاد، وحاسبة زكاة، وأدلة مختصرة للحج والعمرة.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Screenshots ===== -->
+  <section id="shots" class="wrap">
+    <div class="sec-head">
+      <h2>لقطات من التطبيق</h2>
+      <p>جولة سريعة داخل وِتْر كما يظهر على هاتفك.</p>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <div class="shots">
+      <figure class="shot"><div class="frame"><img src="assets/shot-1.webp" alt="لقطة الشاشة الرئيسية لتطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>الرئيسية</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-2.webp" alt="لقطة مواقيت الصلاة في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>المواقيت</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-3.webp" alt="لقطة المصحف في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>المصحف</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-4.webp" alt="لقطة الصوتيات في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>الصوتيات</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-5.webp" alt="لقطة الأذكار في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>الأذكار</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-6.webp" alt="لقطة المكتبة في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>المكتبة</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-7.webp" alt="لقطة القبلة في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>القبلة</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/shot-8.webp" alt="لقطة السبحة في تطبيق وِتْر" width="540" height="960" loading="lazy" /></div><figcaption>السبحة</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Download CTA ===== -->
+  <div class="cta-band" id="download">
+    <div class="cta-in">
+      <div class="deco arc" style="width:240px;height:240px;top:-130px;inset-inline-end:-70px"></div>
+      <div class="deco dot" style="bottom:26px;inset-inline-start:8%"></div>
+      <h2>حمّل وِتْر الآن</h2>
+      <p>مجاني بالكامل، بدون إعلانات وبدون حساب — حمّله من Google Play وابدأ يومك معه.</p>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.mohamedelnahas.witr" target="_blank" rel="noopener" aria-label="تحميل تطبيق وِتْر من Google Play">
+        <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path fill="#00d2ff" d="M3.6 1.8 16.9 17 3.6 32.2c-.37-.33-.6-.94-.6-1.86V3.66c0-.92.23-1.53.6-1.86Z"/><path fill="#ffe300" d="m21.9 11.9-5-5L4.3 1.3c-.24.08-.48.25-.7.5L16.9 17l5-5.1Z"/><path fill="#ff3a44" d="M21.9 22.1 16.9 17 3.6 32.2c.22.25.46.42.7.5l17.6-10.6Z"/><path fill="#00f076" d="M27.6 15.1c.9.52.9 1.37 0 1.89l-5.2 3.1-5.5-3.09 5.5-3.09 5.2 3.19Z" transform="translate(-.6 .8)"/></svg>
+        <span class="bt"><b>حمّله الآن</b></span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="f-brand">
+    <img class="icon" src="assets/icon.png" alt="" width="38" height="38" />
+    </div>
+  <nav aria-label="روابط الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="terms.html">شروط الاستخدام</a>
+  </nav>
+  <p class="mail">للتواصل والدعم: <a href="mailto:mohamed.f.elnahas25@gmail.com">mohamed.f.elnahas25@gmail.com</a></p>
+  <div class="signoff">
+    <p class="hash">#وِتْر_أثرٌ_يمتد</p>
+    <p class="slog">وِتْر… أثرٌ يمتد ✨</p>
+  </div>
+  <p class="copy">وِتْر — Witr</p>
+</footer>
+
+</body>
+</html>
