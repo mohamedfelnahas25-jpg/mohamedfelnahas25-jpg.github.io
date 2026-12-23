@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>حذف الحساب | وِتْر — Delete Account | Witr</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fcf5ed;
+    color: #3d2c14;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.9;
+    font-size: 17px;
+    padding: 32px 16px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    padding-bottom: calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 {
+    margin: 0 0 6px;
+    color: #8e5a0e;
+    font-size: 2rem;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+  header p {
+    margin: 0;
+    color: #8e5a0e;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .card {
+    background: #fffdf9;
+    border: 1px solid #e7d9c3;
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    color: #8e5a0e;
+    font-size: 1.3rem;
+    line-height: 1.6;
+  }
+  .card h3 {
+    margin: 20px 0 8px;
+    color: #8e5a0e;
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+  .card h3:first-of-type { margin-top: 14px; }
+  .card p { margin: 0 0 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ol, .card ul { margin: 0 0 12px; padding-inline-start: 26px; }
+  .card li { margin-bottom: 6px; }
+  .card li:last-child { margin-bottom: 0; }
+  a { color: #8e5a0e; }
+  .danger {
+    border-color: #d8a48f;
+    background: #fdf1e7;
+  }
+  .danger h2 { color: #9a4a12; }
+  form { margin-top: 16px; }
+  form label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 6px;
+  }
+  form label:first-child { margin-top: 0; }
+  form input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    font: inherit;
+    color: #3d2c14;
+    background: #fffdf9;
+    border: 1px solid #d8a48f;
+    border-radius: 10px;
+  }
+  form input:focus {
+    outline: 2px solid #8e5a0e;
+    outline-offset: 1px;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  button {
+    min-height: 44px;
+    padding: 8px 22px;
+    font: inherit;
+    font-weight: 700;
+    color: #fffdf9;
+    background: #8e5a0e;
+    border: 1px solid #8e5a0e;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button.danger-btn {
+    background: #9a4a12;
+    border-color: #9a4a12;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .notice {
+    margin-top: 18px;
+    background: #f7ecd9;
+    border: 1px solid #e7d9c3;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .notice p { margin: 0; }
+  hr.sep {
+    border: none;
+    border-top: 1px solid #e7d9c3;
+    margin: 32px 0;
+  }
+  .en { direction: ltr; text-align: left; }
+  footer {
+    text-align: center;
+    color: #8e5a0e;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-top: 28px;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding-top: 24px; }
+    header h1 { font-size: 1.6rem; }
+    .card { padding: 20px 18px; }
+    .btns button { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>وِتْر | مَوَاقِيت وَأَذْكَار</h1>
+    <p>حذف الحساب والبيانات — المطوّر: م. محمد فتحي النحاس</p>
+  </header>
+
+  <main>
+    <!-- البطاقة ١ -->
+    <section class="card">
+      <h2>قبل أن تبدأ</h2>
+      <p>حساب وِتْر اختياري بالكامل؛ التطبيق يعمل بكامل مزاياه دون أي حساب. هذه الصفحة لمن أنشأ حسابًا ويريد حذفه هو وبياناته السحابية نهائيًا. الحذف نهائي ولا يمكن التراجع عنه.</p>
+    </section>
+
+    <!-- البطاقة ٢ -->
+    <section class="card">
+      <h2>الطريقة الأولى: الحذف من داخل التطبيق (الأسرع)</h2>
+      <ol>
+        <li>افتح وِتْر واذهب إلى الإعدادات ← الحساب والمزامنة.</li>
+        <li>اضغط «حذف الحساب نهائيًا».</li>
+        <li>اقرأ ما سيُحذف، ثم أكّد الحذف في الخطوتين.</li>
+        <li>أعد إدخال كلمة السر (أو سجّل الدخول بجوجل) تأكيدًا للهوية.</li>
+        <li>سيُحذف حسابك وكل بياناتك السحابية فورًا، وتُسجَّل خروجك من التطبيق.</li>
+      </ol>
+      <p>وفي نفس الصفحة يوجد خيار أخف: «حذف البيانات السحابية فقط» — يمسح بياناتك المتزامنة ويُبقي حساب الدخول نفسه.</p>
+    </section>
+
+    <!-- البطاقة ٣ -->
+    <section class="card">
+      <h2>ما الذي يُحذف وما الذي يبقى؟</h2>
+      <h3>يُحذف نهائيًا من خوادم Firebase (Google Cloud):</h3>
+      <ul>
+        <li>حساب تسجيل الدخول نفسه (البريد الإلكتروني وبيانات الدخول).</li>
+        <li>كل البيانات المتزامنة: الإعدادات والتفضيلات، علامات المصحف وآخر موضع قراءة، تقدّم الختمة، عدّادات التسبيح والصلوات، المفضّلة، وسجل القضاء والأهداف إن وُجدا.</li>
+      </ul>
+      <h3>لا يُحذف تلقائيًا:</h3>
+      <ul>
+        <li>البيانات الموجودة على جهازك نفسه (تبقى ما لم تختر «مسح بيانات هذا الجهاز أيضًا» أثناء الحذف من داخل التطبيق، أو تمسح بيانات التطبيق من إعدادات أندرويد).</li>
+      </ul>
+      <p>يُنفَّذ الحذف فورًا عند تأكيده. قد تبقى نسخ احتياطية تقنية لدى مزوّد الخدمة (Google Firebase) لفترة محدودة وفق سياساته ثم تُزال تلقائيًا، ولا تُستخدم لأي غرض آخر.</p>
+    </section>
+
+    <!-- البطاقة ٤ -->
+    <section class="card danger">
+      <h2>الطريقة الثانية: الحذف من هذه الصفحة</h2>
+      <p>لمن حذف التطبيق من جهازه: سجّل الدخول أدناه بنفس الحساب الذي استخدمته في وِتْر، ثم اضغط زر الحذف وأكّده. سيُحذف الحساب وبياناته السحابية بنفس نتيجة الحذف من داخل التطبيق.</p>
+<!--
+  FIREBASE WEB CONFIG — PLACEHOLDER
+  تُحقن هنا إعدادات Firebase الخاصة بالويب عند تفعيل الصفحة
+  (apiKey / authDomain / projectId من مشروع Firebase الخاص بوِتْر)،
+  ثم تُربط دوال الحذف بخدمتي Firebase Auth وFirestore:
+    1) تسجيل الدخول بنفس حساب المستخدم (إيميل/كلمة سر أو جوجل).
+    2) حذف كل مستندات users/{uid} وشجرتها من Firestore.
+    3) حذف مستخدم Auth نفسه (auth.currentUser.delete()).
+  حتى تُحقن الإعدادات وتُربط الدوال، النموذج غير مفعّل ويعرض تنبيهًا —
+  لا يوجد أي حذف حقيقي من هذه النسخة.
+  const firebaseConfig = { /* {{FIREBASE_WEB_CONFIG}} */ };
+-->
+      <form id="web-delete-form" onsubmit="return false;" novalidate>
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" autocomplete="email" dir="ltr">
+        <label for="password">كلمة السر</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" dir="ltr">
+        <div class="btns">
+          <button type="submit" id="signin-btn" disabled>تسجيل الدخول</button>
+          <button type="button" id="delete-btn" class="danger-btn" disabled>حذف حسابي وبياناتي نهائيًا</button>
+        </div>
+      </form>
+      <div class="notice">
+        <p>تنبيه: حذف الحساب عبر الويب يُفعَّل مع إطلاق ميزة الحسابات في وِتْر. إلى ذلك الحين، يمكنك الحذف فورًا من داخل التطبيق بالطريقة الأولى أعلاه، أو مراسلتنا على <a href="mailto:mohamed.f.elnahas25@gmail.com">mohamed.f.elnahas25@gmail.com</a> وسننفّذ الحذف بناءً على طلبك.</p>
+      </div>
+    </section>
+
+    <!-- البطاقة ٥ -->
+    <section class="card">
+      <h2>تواصل</h2>
+      <p>لأي طلب يخص الحساب أو الخصوصية: <a href="mailto:mohamed.f.elnahas25@gmail.com">mohamed.f.elnahas25@gmail.com</a></p>
+    </section>
+
+    <hr class="sep">
+
+    <!-- English section -->
+    <div dir="ltr" class="en">
+      <section class="card">
+        <h2>Delete your account — Witr | Prayer Times &amp; Adhkar</h2>
+        <p>A Witr account is entirely optional; the app works in full without one. This page is for users who created an account and want it — and their cloud data — permanently deleted. Deletion is final and cannot be undone. Developer: Eng. Mohamed Fathy El-Nahas.</p>
+
+        <h3>Option 1: Delete inside the app (fastest)</h3>
+        <ol>
+          <li>Open Witr and go to Settings → Account &amp; Sync.</li>
+          <li>Tap &quot;Delete account permanently.&quot;</li>
+          <li>Read what will be deleted, then confirm in both steps.</li>
+          <li>Re-enter your password (or sign in with Google) to verify it is you.</li>
+          <li>Your account and all cloud data are deleted immediately and you are signed out.</li>
+        </ol>
+        <p>The same screen also offers &quot;Delete cloud data only,&quot; which erases your synced data while keeping the sign-in account itself.</p>
+
+        <h3>What is deleted, and what is not</h3>
+        <ul>
+          <li>Deleted permanently from Firebase (Google Cloud): your sign-in account (email and credentials) and all synced data — settings and preferences, Mushaf bookmarks and last reading position, khatma progress, tasbih and salawat counters, favorites, and any qada' ledger or daily goals.</li>
+          <li>Not deleted automatically: data stored on your own device. It stays unless you choose &quot;Also erase this device's data&quot; during in-app deletion, or clear the app's data in Android settings.</li>
+        </ul>
+        <p>Deletion takes effect immediately once confirmed. The service provider (Google Firebase) may retain technical backups for a limited period under its own policies, after which they are removed automatically; they are never used for any other purpose.</p>
+
+        <h3>Option 2: Delete from this page</h3>
+        <p>If you no longer have the app: sign in above with the same account you used in Witr, then press the deletion button and confirm. The result is identical to in-app deletion. Web deletion is activated when the accounts feature launches in Witr; until then, please use in-app deletion or email us at <a href="mailto:mohamed.f.elnahas25@gmail.com">mohamed.f.elnahas25@gmail.com</a> and we will process your deletion request.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>وِتْر… أثرٌ يمتد ✨</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // STUB — NOT wired to any backend.
+  // This script is a placeholder only. No Firebase web config has been
+  // injected yet, so there is no sign-in, no deletion, and no network
+  // call of any kind from this page.
+  //
+  // The form buttons stay DISABLED until the page is activated, which
+  // requires all of the following:
+  //   1) Inject the real Firebase web config (apiKey / authDomain /
+  //      projectId) for Witr's Firebase project.
+  //   2) Bind sign-in to Firebase Auth (email/password or Google).
+  //   3) Bind deletion to removing users/{uid}/** from Firestore,
+  //      then calling auth.currentUser.delete().
+  //
+  // Until then, the form's submit is prevented and both buttons remain
+  // disabled in the markup above.
+
+  var form = document.getElementById('web-delete-form');
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+    });
+  }
+})();
+</script>
+</body>
+</html>
